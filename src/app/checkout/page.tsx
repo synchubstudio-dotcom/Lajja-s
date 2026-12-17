@@ -12,7 +12,6 @@ import {
   CreditCard, 
   QrCode, 
   Banknote, 
-  ArrowRight, 
   ShoppingBag,
   MessageCircle
 } from "lucide-react";
@@ -45,6 +44,7 @@ export default function CheckoutPage() {
   const [paymentMethod, setPaymentMethod] = useState<"cod" | "upi" | "card">("upi");
   const [isProcessing, setIsProcessing] = useState(false);
   const [completedOrder, setCompletedOrder] = useState<Order | null>(null);
+  const [lastWhatsappUrl, setLastWhatsappUrl] = useState<string>("");
   const checkoutFormRef = useRef<HTMLFormElement>(null);
 
   useEffect(() => {
@@ -92,7 +92,51 @@ export default function CheckoutPage() {
 
   const handlePlaceOrder = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!checkoutFormRef.current?.reportValidity()) return;
+
     setIsProcessing(true);
+
+    const orderNum = `LJ-${Math.floor(100000 + Math.random() * 900000)}`;
+    const phoneNumber = SITE_CONFIG.contact.whatsapp.replace(/\D/g, "");
+    const itemLines = items
+      .map(
+        (item) =>
+          `• ${item.name} (${item.packOption.size}) x${item.quantity} - ${formatPrice(
+            item.packOption.price * item.quantity
+          )}`
+      )
+      .join("\n");
+    const address = [
+      formData.fullName,
+      formData.phone,
+      formData.addressLine1,
+      formData.addressLine2,
+      formData.landmark ? `Near ${formData.landmark}` : "",
+      `${formData.city}, ${formData.state} - ${formData.pincode}`,
+    ]
+      .filter(Boolean)
+      .join(", ");
+    const message = [
+      `Hello Lajja's Foods, I would like to place an order (Ref: #${orderNum}).`,
+      "",
+      "Items:",
+      itemLines,
+      "",
+      `Subtotal: ${formatPrice(totals.subtotal)}`,
+      ...(totals.discount > 0 ? [`Discount: -${formatPrice(totals.discount)}`] : []),
+      `Delivery: ${totals.shipping === 0 ? "FREE" : formatPrice(totals.shipping)}`,
+      `Grand Total: ${formatPrice(totals.total)}`,
+      "",
+      `Delivery address: ${address}`,
+      `Email: ${formData.email}`,
+      `Preferred payment: ${paymentMethod.toUpperCase()}`,
+    ].join("\n");
+
+    const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+    setLastWhatsappUrl(whatsappUrl);
+
+    // Open WhatsApp synchronously within the user click gesture so popup blockers don't block it
+    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
 
     let createdOrder: Order | null = null;
     try {
@@ -123,7 +167,6 @@ export default function CheckoutPage() {
       // Fall back to local order creation
     }
 
-    const orderNum = `LJ-${Math.floor(100000 + Math.random() * 900000)}`;
     const newOrder: Order = createdOrder || {
       id: `ord-${Date.now()}`,
       orderNumber: orderNum,
@@ -153,46 +196,6 @@ export default function CheckoutPage() {
     clearCart();
     setCompletedOrder(newOrder);
     setIsProcessing(false);
-  };
-
-  const handleWhatsAppOrder = () => {
-    if (!checkoutFormRef.current?.reportValidity()) return;
-
-    const phoneNumber = SITE_CONFIG.contact.whatsapp.replace(/\D/g, "");
-    const itemLines = items
-      .map(
-        (item) =>
-          `• ${item.name} (${item.packOption.size}) x${item.quantity} - ${formatPrice(
-            item.packOption.price * item.quantity
-          )}`
-      )
-      .join("\n");
-    const address = [
-      formData.fullName,
-      formData.phone,
-      formData.addressLine1,
-      formData.addressLine2,
-      formData.landmark ? `Near ${formData.landmark}` : "",
-      `${formData.city}, ${formData.state} - ${formData.pincode}`,
-    ]
-      .filter(Boolean)
-      .join(", ");
-    const message = [
-      "Hello Lajja's Foods, I would like to place an order on WhatsApp.",
-      "",
-      "Items:",
-      itemLines,
-      "",
-      `Subtotal: ${formatPrice(totals.subtotal)}`,
-      `Discount: ${formatPrice(totals.discount)}`,
-      `Delivery: ${totals.shipping === 0 ? "FREE" : formatPrice(totals.shipping)}`,
-      `Grand Total: ${formatPrice(totals.total)}`,
-      "",
-      `Delivery address: ${address}`,
-      `Preferred payment: ${paymentMethod.toUpperCase()} (payment confirmation pending)`,
-    ].join("\n");
-
-    window.open(`https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
   };
 
   // Order Success Screen
@@ -237,6 +240,17 @@ export default function CheckoutPage() {
             </div>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+              {lastWhatsappUrl && (
+                <a
+                  href={lastWhatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full sm:w-auto px-6 py-3 bg-[#25D366] hover:bg-[#1ebe5d] text-white text-xs font-bold rounded-xl shadow-xs inline-flex items-center justify-center gap-2"
+                >
+                  <MessageCircle className="w-4 h-4" />
+                  <span>Open WhatsApp Order</span>
+                </a>
+              )}
               <Link
                 href="/my-account/orders/"
                 className="w-full sm:w-auto px-6 py-3 bg-terracotta-700 hover:bg-terracotta-800 text-white text-xs font-bold rounded-xl shadow-xs"
@@ -504,31 +518,21 @@ export default function CheckoutPage() {
                 </div>
               </div>
 
-              {/* Submit CTA */}
+              {/* Single WhatsApp Order Submit CTA */}
               <button
                 type="submit"
                 disabled={isProcessing}
-                className="w-full py-4 bg-terracotta-700 hover:bg-terracotta-800 disabled:opacity-50 active:scale-95 text-white font-bold text-sm rounded-xl shadow-card transition-all flex items-center justify-center gap-2"
+                className="w-full py-4 bg-[#1f5a3d] hover:bg-[#174b36] disabled:opacity-50 active:scale-95 text-white font-bold text-sm rounded-xl shadow-card transition-all flex items-center justify-center gap-2"
               >
-                {isProcessing ? (
-                  <span>Securing Your Fresh Batch...</span>
-                ) : (
-                  <>
-                    <span>Confirm Order ({formatPrice(totals.total)})</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </>
-                )}
-              </button>
-              <button
-                type="button"
-                onClick={handleWhatsAppOrder}
-                className="w-full py-3.5 border border-[#2d7b4d] bg-[#edf5ee] hover:bg-[#f6f0e5] text-[#1f5a3d] font-bold text-sm rounded-xl transition-all flex items-center justify-center gap-2"
-              >
-                <MessageCircle className="w-4 h-4" />
-                <span>Place Order on WhatsApp</span>
+                <MessageCircle className="w-4 h-4 text-[#25D366]" />
+                <span>
+                  {isProcessing
+                    ? "Opening WhatsApp..."
+                    : `Place Order on WhatsApp (${formatPrice(totals.total)})`}
+                </span>
               </button>
               <p className="text-center text-[11px] text-stone-500">
-                Your cart, delivery address, and total will open in WhatsApp for confirmation.
+                Your order items, delivery address, and total will open directly in WhatsApp for confirmation.
               </p>
             </div>
           </div>
