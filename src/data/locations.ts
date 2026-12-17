@@ -57,20 +57,20 @@ export const LOCATIONS: LocationData[] = [
       }
     ],
     localPickupAddress: {
-      street: "Plot 14, Heritage Food Estate, Near Old Padra Road",
-      neighborhood: "Alkapuri Extension",
+      street: "C-5/75, GIDC Colony, Meera Nagar, Manjalpur",
+      neighborhood: "Manjalpur",
       city: "Vadodara",
-      pincode: "390020",
-      landmark: "Opposite Inorbit Link Road",
-      googleMapsLink: "https://maps.google.com/?q=Vadodara+Gujarat",
-      operatingHours: "Monday to Sunday: 7:30 AM – 8:30 PM"
+      pincode: "390011",
+      landmark: "GIDC Colony, Meera Nagar",
+      googleMapsLink: "https://maps.google.com/?q=C-5/75,+GIDC+Colony,+Meera+Nagar,+Manjalpur,+Vadodara,+Gujarat+390011",
+      operatingHours: "Open 24 Hours"
     },
-    contactPhone: "+91 98765 43210",
-    contactEmail: "vadodara@lajjasfoods.com",
+    contactPhone: "+91 9023863715",
+    contactEmail: "kuldeeppadariya123@gmail.com",
     faqs: [
       {
         question: "Can I collect fresh thepla directly from the Vadodara kitchen?",
-        answer: "Yes! You can choose 'Direct Kitchen Pickup' at checkout to pick up fresh hot theplas between 8:00 AM and 8:00 PM."
+        answer: "Yes! You can choose 'Direct Kitchen Pickup' at checkout to pick up fresh hot theplas anytime — our kitchen is Open 24 Hours."
       },
       {
         question: "How fast is home delivery in Vadodara?",

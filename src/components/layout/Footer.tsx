@@ -4,13 +4,15 @@ import {
   Phone, 
   Mail, 
   MapPin, 
+  Clock,
   ShieldCheck, 
   Truck, 
   Sparkles, 
   HeartHandshake,
-  ArrowRight 
+  ExternalLink
 } from "lucide-react";
 import { SITE_CONFIG, FOOTER_SECTIONS } from "@/lib/constants";
+import { SocialLinks } from "@/components/ui/SocialLinks";
 
 export function Footer() {
   return (
@@ -75,19 +77,43 @@ export function Footer() {
               Handcrafted Gujarati foods prepared with ancestral reverence in Vadodara. Our Thepla, Khakhra, and Bharuchi roasted snacks bring the heartwarming taste of home to breakfast tables and travelers across the world.
             </p>
 
-            <div className="space-y-2 pt-2 text-xs text-green-800  hover:text-kesari-600 ">
-              <div className="flex items-center gap-2">
-                <MapPin className="w-4 h-4 text-kesari-600 shrink-0" />
-                <span>Plot 14, Heritage Food Estate, Vadodara, Gujarat 390020</span>
+            <div className="space-y-2.5 pt-2 text-xs text-green-800">
+              <div className="flex items-start gap-2">
+                <MapPin className="w-4 h-4 text-kesari-600 shrink-0 mt-0.5" />
+                <span>
+                  {SITE_CONFIG.contact.address.street}, {SITE_CONFIG.contact.address.city},{" "}
+                  {SITE_CONFIG.contact.address.state} – {SITE_CONFIG.contact.address.pincode}
+                </span>
               </div>
               <div className="flex items-center gap-2">
                 <Phone className="w-4 h-4 text-kesari-600 shrink-0" />
-                <span>Call / WhatsApp: {SITE_CONFIG.contact.phone}</span>
+                <a
+                  href={`tel:${SITE_CONFIG.contact.phone}`}
+                  className="hover:text-kesari-600 transition-colors"
+                >
+                  Call / WhatsApp: {SITE_CONFIG.contact.phone}
+                </a>
               </div>
               <div className="flex items-center gap-2">
                 <Mail className="w-4 h-4 text-kesari-600 shrink-0" />
-                <span>{SITE_CONFIG.contact.email}</span>
+                <a
+                  href={`mailto:${SITE_CONFIG.contact.email}`}
+                  className="hover:text-kesari-600 transition-colors"
+                >
+                  {SITE_CONFIG.contact.email}
+                </a>
               </div>
+              <div className="flex items-center gap-2">
+                <Clock className="w-4 h-4 text-kesari-600 shrink-0" />
+                <span className="font-semibold">{SITE_CONFIG.contact.openingHours}</span>
+              </div>
+            </div>
+
+            <div className="pt-2">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-green-800/80 mb-2">
+                Connect With Us
+              </p>
+              <SocialLinks variant="footer" />
             </div>
           </div>
 
@@ -156,6 +182,42 @@ export function Footer() {
                 </li>
               ))}
             </ul>
+          </div>
+        </div>
+
+        {/* Give Us a Visit! Google Map Section */}
+        <div className="py-8 border-t border-stone-200/80">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+            <div>
+              <h3 className="text-xl sm:text-2xl font-extrabold font-serif text-green-800">
+                Give Us a Visit!
+              </h3>
+              <p className="text-xs sm:text-sm text-green-800/80 mt-0.5">
+                {SITE_CONFIG.contact.address.street}, {SITE_CONFIG.contact.address.city},{" "}
+                {SITE_CONFIG.contact.address.state} – {SITE_CONFIG.contact.address.pincode} ·{" "}
+                <span className="font-semibold">{SITE_CONFIG.contact.openingHours}</span>
+              </p>
+            </div>
+            <a
+              href={SITE_CONFIG.contact.googleMapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1f5a3d] hover:text-kesari-600 transition-colors shrink-0"
+            >
+              <span>Open in Google Maps</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+          </div>
+
+          <div className="relative w-full h-56 sm:h-64 rounded-2xl overflow-hidden border border-stone-300 shadow-xs bg-stone-100">
+            <iframe
+              title="Lajja's Foods Kitchen Location Map"
+              src={SITE_CONFIG.contact.googleMapsEmbedUrl}
+              className="w-full h-full border-0"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+            />
           </div>
         </div>
 

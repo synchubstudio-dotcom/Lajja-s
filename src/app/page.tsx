@@ -4,6 +4,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 import { HeroSection } from "@/components/home/HeroSection";
+import { GoogleReviewsSection } from "@/components/home/GoogleReviewsSection";
 import { ProductCard } from "@/components/products/ProductCard";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { PRODUCTS } from "@/data/products";
@@ -110,6 +111,8 @@ export default async function HomePage() {
             <ArrowRight className="h-4 w-4" />
           </Link>
         </section>
+
+        <GoogleReviewsSection />
       </main>
     </>
   );

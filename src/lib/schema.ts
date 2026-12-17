@@ -131,7 +131,7 @@ export function generateLocalBusinessSchema(location: LocationData) {
       streetAddress: location.localPickupAddress?.street || SITE_CONFIG.contact.address.street,
       addressLocality: location.cityName,
       addressRegion: location.state,
-      postalCode: location.localPickupAddress?.pincode || "390020",
+      postalCode: location.localPickupAddress?.pincode || "390011",
       addressCountry: "IN",
     },
     areaServed: location.servingAreas.map((area) => ({
@@ -151,8 +151,8 @@ export function generateLocalBusinessSchema(location: LocationData) {
           "Saturday",
           "Sunday",
         ],
-        opens: "08:00",
-        closes: "20:30",
+        opens: "00:00",
+        closes: "23:59",
       },
     ],
   };
