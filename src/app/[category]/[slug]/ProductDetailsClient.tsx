@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useAuth } from "@clerk/nextjs";
 import { 
   Star, 
   ShoppingBag, 
@@ -25,6 +26,7 @@ interface ProductDetailsClientProps {
 
 export function ProductDetailsClient({ product }: ProductDetailsClientProps) {
   const router = useRouter();
+  const { isLoaded, isSignedIn } = useAuth();
   const [selectedPackIndex, setSelectedPackIndex] = useState(0);
   const [quantity, setQuantity] = useState(1);
 
@@ -42,11 +44,38 @@ export function ProductDetailsClient({ product }: ProductDetailsClientProps) {
     };
   const discountPercent = calculateDiscount(selectedPack.price, selectedPack.compareAtPrice);
 
-  const handleAddToCart = () => {
+  const requireSignIn = async () => {
+    let signedIn = Boolean(isSignedIn);
+    if (!isLoaded) {
+      try {
+        const res = await fetch("/api/auth/session");
+        if (res.ok) {
+          const data = await res.json();
+          signedIn = Boolean(data?.user);
+        }
+      } catch {
+        signedIn = false;
+      }
+    }
+
+    if (!signedIn) {
+      const returnPath =
+        typeof window !== "undefined"
+          ? window.location.pathname
+          : `/${product.categorySlug}/${product.slug}/`;
+      router.push(`/sign-in/?redirect_url=${encodeURIComponent(returnPath)}`);
+      return false;
+    }
+    return true;
+  };
+
+  const handleAddToCart = async () => {
+    if (!(await requireSignIn())) return;
     addItem(product, selectedPack, quantity);
   };
 
-  const handleBuyNow = () => {
+  const handleBuyNow = async () => {
+    if (!(await requireSignIn())) return;
     addItem(product, selectedPack, quantity);
     setDrawerOpen(false);
     router.push("/checkout/");
