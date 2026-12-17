@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { X, ChevronDown, Phone, ShoppingBag, MapPin, Sparkles } from "lucide-react";
 import { NAV_LINKS, SITE_CONFIG } from "@/lib/constants";
+import { SocialLinks } from "@/components/ui/SocialLinks";
 
 interface MobileMenuProps {
   isOpen: boolean;
@@ -174,14 +175,15 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
         </div>
 
         {/* Drawer Footer with Quick Support */}
-        <div className="p-4 border-t border-stone-200 bg-stone-50 text-xs space-y-2">
+        <div className="p-4 border-t border-stone-200 bg-stone-50 text-xs space-y-3">
           <div className="flex items-center gap-2 text-stone-700 font-semibold">
             <Phone className="w-3.5 h-3.5 text-herbal-700" />
             <span>Order Assistance: {SITE_CONFIG.contact.phone}</span>
           </div>
           <p className="text-[11px] text-stone-500">
-            Fresh kitchen dispatched daily from Vadodara.
+            Open 24 Hours · Fresh kitchen in Manjalpur, Vadodara.
           </p>
+          <SocialLinks variant="footer" />
         </div>
       </div>
     </div>

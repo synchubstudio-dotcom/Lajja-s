@@ -19,6 +19,7 @@ import {
 import { NAV_LINKS, SITE_CONFIG } from "@/lib/constants";
 import { MegaMenu } from "./MegaMenu";
 import { MobileMenu } from "./MobileMenu";
+import { SocialLinks } from "@/components/ui/SocialLinks";
 import { useCartStore } from "@/store/cartStore";
 
 export function Header() {
@@ -73,13 +74,14 @@ export function Header() {
             </span>
           </div>
 
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3 sm:gap-4">
             <Link
               href="/combo-packs/travel-combo/"
               className="text-[#f2d69d] hover:text-white flex items-center gap-1 transition-colors"
             >
               <Sparkles className="w-3 h-3 text-[#f7d68d]" />
-              <span>International Travel Packs</span>
+              <span className="hidden xs:inline">International Travel Packs</span>
+              <span className="xs:hidden">Travel Packs</span>
             </Link>
             <a
               href={`tel:${SITE_CONFIG.contact.phone}`}
@@ -88,6 +90,9 @@ export function Header() {
               <Phone className="w-3 h-3" />
               <span>{SITE_CONFIG.contact.phone}</span>
             </a>
+            <div className="border-l border-white/20 pl-3">
+              <SocialLinks variant="header" />
+            </div>
           </div>
         </div>
       </div>

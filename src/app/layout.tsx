@@ -5,6 +5,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { CartDrawer } from "@/components/layout/CartDrawer";
 import { Toast } from "@/components/ui/Toast";
+import { WhatsAppFloat } from "@/components/ui/WhatsAppFloat";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { generateOrganizationSchema, generateWebSiteSchema } from "@/lib/schema";
 import { constructMetadata } from "@/lib/seo";
@@ -38,6 +39,7 @@ export default function RootLayout({
           <Footer />
           <CartDrawer />
           <Toast />
+          <WhatsAppFloat />
         </ClerkProvider>
       </body>
     </html>
