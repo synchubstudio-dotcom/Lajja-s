@@ -1,8 +1,10 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
+import { useAuth, useUser } from "@clerk/nextjs";
 import { 
   CheckCircle2, 
   ShieldCheck, 
@@ -15,12 +17,16 @@ import {
   MessageCircle
 } from "lucide-react";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
+import { LajjasLoader } from "@/components/ui/LajjasLoader";
 import { useCartStore } from "@/store/cartStore";
 import { formatPrice } from "@/lib/utils";
 import { Order } from "@/types/order";
 import { SITE_CONFIG } from "@/lib/constants";
 
 export default function CheckoutPage() {
+  const router = useRouter();
+  const { isLoaded, isSignedIn } = useAuth();
+  const { user } = useUser();
   const { items, clearCart, coupon, getTotals } = useCartStore();
   const totals = getTotals();
 
@@ -42,21 +48,29 @@ export default function CheckoutPage() {
   const checkoutFormRef = useRef<HTMLFormElement>(null);
 
   useEffect(() => {
-    fetch("/api/auth/session")
-      .then((response) => (response.ok ? response.json() : null))
-      .then((session) => {
-        if (session?.user) {
-          setFormData((prev) => ({
-            ...prev,
-            fullName: prev.fullName || session.user.name || "",
-            email: prev.email || session.user.email || "",
-          }));
-        }
-      })
-      .catch(() => {
-        // Guest checkout remains available even if session endpoint is unavailable
-      });
-  }, []);
+    if (!isLoaded) return;
+    if (!isSignedIn) {
+      router.replace(`/sign-in/?redirect_url=${encodeURIComponent("/checkout/")}`);
+      return;
+    }
+    if (user) {
+      const fullName = user.fullName || [user.firstName, user.lastName].filter(Boolean).join(" ");
+      const email = user.primaryEmailAddress?.emailAddress || "";
+      setFormData((prev) => ({
+        ...prev,
+        fullName: prev.fullName || fullName,
+        email: prev.email || email,
+      }));
+    }
+  }, [isLoaded, isSignedIn, user, router]);
+
+  if (!isLoaded || !isSignedIn) {
+    return (
+      <div className="min-h-[60vh] flex items-center justify-center bg-warm-50/40">
+        <LajjasLoader size="sm" message="Verifying your account before checkout..." />
+      </div>
+    );
+  }
 
   if (items.length === 0 && !completedOrder) {
     return (
@@ -96,6 +110,11 @@ export default function CheckoutPage() {
           couponCode: coupon?.code,
         }),
       });
+      if (res.status === 401) {
+        setIsProcessing(false);
+        router.replace(`/sign-in/?redirect_url=${encodeURIComponent("/checkout/")}`);
+        return;
+      }
       if (res.ok) {
         const json = await res.json();
         if (json?.data) createdOrder = json.data as Order;

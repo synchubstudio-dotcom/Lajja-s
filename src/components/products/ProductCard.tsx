@@ -3,7 +3,9 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Star, ShoppingBag, Check, Sparkles } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { useAuth } from "@clerk/nextjs";
+import { Star, ShoppingBag, Check } from "lucide-react";
 import { Product } from "@/types/product";
 import { formatPrice, calculateDiscount } from "@/lib/utils";
 import { useCartStore } from "@/store/cartStore";
@@ -14,6 +16,8 @@ interface ProductCardProps {
 }
 
 export function ProductCard({ product, priority = false }: ProductCardProps) {
+  const router = useRouter();
+  const { isLoaded, isSignedIn } = useAuth();
   const [selectedPackIndex, setSelectedPackIndex] = useState(0);
   const [addedFeedback, setAddedFeedback] = useState(false);
   const addItem = useCartStore((state) => state.addItem);
@@ -38,9 +42,28 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
 
   const productUrl = `/${product.categorySlug}/${product.slug}/`;
 
-  const handleAddToCart = (e: React.MouseEvent) => {
+  const handleAddToCart = async (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
+
+    let signedIn = Boolean(isSignedIn);
+    if (!isLoaded) {
+      try {
+        const res = await fetch("/api/auth/session");
+        if (res.ok) {
+          const data = await res.json();
+          signedIn = Boolean(data?.user);
+        }
+      } catch {
+        signedIn = false;
+      }
+    }
+
+    if (!signedIn) {
+      router.push(`/sign-in/?redirect_url=${encodeURIComponent(productUrl)}`);
+      return;
+    }
+
     addItem(product, selectedPack, 1);
     setAddedFeedback(true);
     setTimeout(() => setAddedFeedback(false), 1500);

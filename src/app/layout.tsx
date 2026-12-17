@@ -6,6 +6,7 @@ import { Footer } from "@/components/layout/Footer";
 import { CartDrawer } from "@/components/layout/CartDrawer";
 import { Toast } from "@/components/ui/Toast";
 import { WhatsAppFloat } from "@/components/ui/WhatsAppFloat";
+import { CartAuthSync } from "@/components/ui/CartAuthSync";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { generateOrganizationSchema, generateWebSiteSchema } from "@/lib/schema";
 import { constructMetadata } from "@/lib/seo";
@@ -32,6 +33,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-screen flex flex-col bg-[#FDFBF7] text-stone-900 selection:bg-kesari-200 selection:text-terracotta-900">
         <ClerkProvider>
+          <CartAuthSync />
           <Header />
           <main className="flex-1">
             {children}
