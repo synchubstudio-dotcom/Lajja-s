@@ -14,7 +14,17 @@ interface ProductGalleryProps {
 
 export function ProductGallery({ images, productName }: ProductGalleryProps) {
   const [activeImageIndex, setActiveImageIndex] = useState(0);
-  const activeImage = images[activeImageIndex] || images[0];
+  const safeImages =
+    images && images.length > 0
+      ? images
+      : [
+          {
+            url: "https://upload.wikimedia.org/wikipedia/commons/b/bc/Thepla_2.jpg",
+            alt: productName,
+            isPrimary: true,
+          },
+        ];
+  const activeImage = safeImages[activeImageIndex] || safeImages[0];
 
   return (
     <div className="flex flex-col gap-4">
@@ -30,9 +40,9 @@ export function ProductGallery({ images, productName }: ProductGalleryProps) {
         />
       </div>
 
-      {images.length > 1 && (
+      {safeImages.length > 1 && (
         <div className="flex gap-3 overflow-x-auto pb-2">
-          {images.map((img, idx) => (
+          {safeImages.map((img, idx) => (
             <button
               key={img.url + idx}
               onClick={() => setActiveImageIndex(idx)}

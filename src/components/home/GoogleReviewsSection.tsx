@@ -1,93 +1,6 @@
 import React from "react";
-import { Star, CheckCircle2, ExternalLink, MapPin } from "lucide-react";
-import { SITE_CONFIG } from "@/lib/constants";
-
-interface GoogleReview {
-  id: string;
-  author: string;
-  badge: string;
-  timeAgo: string;
-  rating: number;
-  comment: string;
-  productTag: string;
-  initials: string;
-  avatarBg: string;
-}
-
-const GOOGLE_REVIEWS: GoogleReview[] = [
-  {
-    id: "g-rev-1",
-    author: "Bhavna Patel",
-    badge: "Local Guide · 24 reviews",
-    timeAgo: "2 weeks ago",
-    rating: 5,
-    comment:
-      "Ordered 3 boxes of Methi Thepla and Masala Khakhra for my son flying to London. The vacuum packing kept every thepla fresh and soft for almost 2 weeks! Truly authentic homemade Vadodara taste without preservatives.",
-    productTag: "Methi Thepla Travel Pack",
-    initials: "BP",
-    avatarBg: "bg-[#1f5a3d]",
-  },
-  {
-    id: "g-rev-2",
-    author: "Hardik Parekh",
-    badge: "Local Guide · 12 reviews",
-    timeAgo: "1 month ago",
-    rating: 5,
-    comment:
-      "Hands down the cleanest traditional Gujarati snacks in Manjalpur, Vadodara. Zero maida and zero oily aftertaste. Their Bharuchi Salted Khari Sing and Jeera Thepla are a staple at our home.",
-    productTag: "Bharuchi Khari Sing",
-    initials: "HP",
-    avatarBg: "bg-[#b45309]",
-  },
-  {
-    id: "g-rev-3",
-    author: "Nidhi Shah",
-    badge: "Verified Google Review",
-    timeAgo: "3 weeks ago",
-    rating: 5,
-    comment:
-      "Picked up fresh theplas directly from their GIDC Manjalpur kitchen before our family road trip. The packaging is super hygienic, staff is very warm, and the 24-hour availability is a lifesaver for early morning flights.",
-    productTag: "Family Travel Combo",
-    initials: "NS",
-    avatarBg: "bg-[#2d7b4d]",
-  },
-  {
-    id: "g-rev-4",
-    author: "Prashant Bhatt",
-    badge: "Local Guide · 39 reviews",
-    timeAgo: "1 month ago",
-    rating: 5,
-    comment:
-      "Authentic Gujarati flavor just like grandmother's kitchen. Fresh methi leaves, balanced spices, and crisp hand-roasted khakhra. Even our kids who usually skip snacks finished the Multigrain Thepla pack!",
-    productTag: "Multigrain Thepla & Khakhra",
-    initials: "PB",
-    avatarBg: "bg-[#92400e]",
-  },
-  {
-    id: "g-rev-5",
-    author: "Krunal Desai",
-    badge: "Verified Google Review",
-    timeAgo: "2 months ago",
-    rating: 5,
-    comment:
-      "Ordered Jain Plain Thepla & Chana boxes for our parents' international journey to New Jersey. Everything arrived neatly packed, labeled, and customs-ready. Prompt response on WhatsApp too.",
-    productTag: "Jain Plain Thepla",
-    initials: "KD",
-    avatarBg: "bg-[#174b36]",
-  },
-  {
-    id: "g-rev-6",
-    author: "Meera Joshi",
-    badge: "Local Guide · 18 reviews",
-    timeAgo: "5 days ago",
-    rating: 5,
-    comment:
-      "Consistent quality every single time! We ordered Breakfast Combos and Hing Jeera Roasted Peanuts for a family get-together in Vadodara. Fresh aroma as soon as you open the pouch.",
-    productTag: "Breakfast Combo",
-    initials: "MJ",
-    avatarBg: "bg-[#b1841f]",
-  },
-];
+import { Star, ExternalLink, MapPin, MessageSquarePlus } from "lucide-react";
+import { getGoogleReviews } from "@/lib/google-reviews";
 
 function GoogleBadgeIcon() {
   return (
@@ -112,14 +25,26 @@ function GoogleBadgeIcon() {
   );
 }
 
-export function GoogleReviewsSection() {
+function getInitials(name: string) {
+  return name
+    .split(" ")
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase() || "")
+    .join("");
+}
+
+export async function GoogleReviewsSection() {
+  const embedUrl = process.env.NEXT_PUBLIC_GOOGLE_REVIEWS_EMBED_URL?.trim();
+  const data = await getGoogleReviews();
+
   return (
     <section
       aria-labelledby="google-reviews-heading"
       className="border-t border-stone-200/80 bg-[#FAF7F2] py-14 sm:py-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Top Rating Summary Bar */}
+        {/* Header & Rating Summary */}
         <div className="mb-10 flex flex-col justify-between gap-6 rounded-3xl border border-stone-200 bg-white p-6 shadow-xs sm:flex-row sm:items-center sm:p-8">
           <div className="space-y-2">
             <div className="inline-flex items-center gap-2 rounded-full border border-stone-200 bg-stone-50 px-3 py-1 text-xs font-bold text-stone-700">
@@ -131,103 +56,181 @@ export function GoogleReviewsSection() {
               id="google-reviews-heading"
               className="font-serif text-2xl font-bold text-[#1f5a3d] sm:text-3xl"
             >
-              Loved by Families &amp; Travelers Across India &amp; Abroad
+              What Our Customers Say on Google
             </h2>
 
-            <div className="flex flex-wrap items-center gap-3 pt-1">
-              <span className="font-serif text-3xl font-extrabold text-stone-800">
-                4.9
-              </span>
-              <div className="flex items-center gap-0.5" aria-label="Rated 4.9 out of 5 stars">
-                {[...Array(5)].map((_, i) => (
-                  <Star
-                    key={i}
-                    className="h-5 w-5 fill-[#FBBC05] text-[#FBBC05]"
-                  />
-                ))}
+            {data.rating !== null && data.userRatingCount !== null ? (
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <span className="font-serif text-3xl font-extrabold text-stone-800">
+                  {data.rating.toFixed(1)}
+                </span>
+                <div
+                  className="flex items-center gap-0.5"
+                  aria-label={`Rated ${data.rating.toFixed(1)} out of 5 stars`}
+                >
+                  {[...Array(5)].map((_, i) => (
+                    <Star
+                      key={i}
+                      className={`h-5 w-5 ${
+                        i < Math.round(data.rating || 5)
+                          ? "fill-[#FBBC05] text-[#FBBC05]"
+                          : "fill-stone-200 text-stone-200"
+                      }`}
+                    />
+                  ))}
+                </div>
+                <span className="text-xs font-semibold text-stone-600 sm:text-sm">
+                  Based on {data.userRatingCount} Google Reviews
+                </span>
               </div>
-              <span className="text-xs font-semibold text-stone-600 sm:text-sm">
-                Based on 180+ Verified Google Reviews · Manjalpur, Vadodara
-              </span>
-            </div>
+            ) : (
+              <p className="text-xs text-stone-600 sm:text-sm">
+                Read genuine feedback from our customers or share your experience with {data.placeName} on Google.
+              </p>
+            )}
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
             <a
-              href={SITE_CONFIG.contact.googleMapsUrl}
+              href={data.googleMapsUri}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-xl bg-[#1f5a3d] px-5 py-3 text-xs font-bold text-white shadow-xs transition-all hover:bg-[#174b36] sm:text-sm"
             >
-              <MapPin className="h-4 w-4 text-[#d7b16b]" />
-              <span>Review Us on Google</span>
+              <MessageSquarePlus className="h-4 w-4 text-[#d7b16b]" />
+              <span>View &amp; Write Google Review</span>
               <ExternalLink className="h-3.5 w-3.5 opacity-80" />
             </a>
           </div>
         </div>
 
-        {/* Review Cards Grid */}
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {GOOGLE_REVIEWS.map((review) => (
-            <article
-              key={review.id}
-              className="flex flex-col justify-between rounded-2xl border border-stone-200/90 bg-white p-6 shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#1f5a3d]/40 hover:shadow-card"
-            >
-              <div>
-                {/* Card Header: Reviewer + Google G */}
-                <div className="flex items-start justify-between gap-3">
-                  <div className="flex items-center gap-3">
-                    <div
-                      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white ${review.avatarBg}`}
-                    >
-                      {review.initials}
+        {/* Option 1: External Google Reviews Embed Widget (if configured) */}
+        {embedUrl ? (
+          <div className="overflow-hidden rounded-3xl border border-stone-200 bg-white p-2 shadow-xs">
+            <iframe
+              title="Customer Google Reviews"
+              src={embedUrl}
+              className="h-[520px] w-full border-0 rounded-2xl"
+              loading="lazy"
+            />
+          </div>
+        ) : data.reviews.length > 0 ? (
+          /* Option 2: Live Google Places API Reviews */
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {data.reviews.map((review) => (
+              <article
+                key={review.id}
+                className="flex flex-col justify-between rounded-2xl border border-stone-200/90 bg-white p-6 shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#1f5a3d]/40 hover:shadow-card"
+              >
+                <div>
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex items-center gap-3">
+                      {review.authorPhotoUrl ? (
+                        /* eslint-disable-next-line @next/next/no-img-element */
+                        <img
+                          src={review.authorPhotoUrl}
+                          alt={review.authorName}
+                          referrerPolicy="no-referrer"
+                          className="h-10 w-10 shrink-0 rounded-full object-cover border border-stone-200"
+                        />
+                      ) : (
+                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#1f5a3d] text-xs font-bold text-white">
+                          {getInitials(review.authorName)}
+                        </div>
+                      )}
+                      <div>
+                        {review.authorProfileUrl ? (
+                          <a
+                            href={review.authorProfileUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="font-serif text-sm font-bold text-stone-800 hover:text-[#1f5a3d] hover:underline"
+                          >
+                            {review.authorName}
+                          </a>
+                        ) : (
+                          <h3 className="font-serif text-sm font-bold text-stone-800">
+                            {review.authorName}
+                          </h3>
+                        )}
+                        <p className="text-[11px] text-stone-500">
+                          {review.relativeTimeDescription}
+                        </p>
+                      </div>
                     </div>
-                    <div>
-                      <h3 className="font-serif text-sm font-bold text-stone-800">
-                        {review.author}
-                      </h3>
-                      <p className="text-[11px] text-stone-500">
-                        {review.badge}
-                      </p>
-                    </div>
+                    <GoogleBadgeIcon />
                   </div>
-                  <GoogleBadgeIcon />
-                </div>
 
-                {/* Stars + Timestamp */}
-                <div className="mt-3 flex items-center gap-2">
-                  <div className="flex items-center gap-0.5">
-                    {[...Array(review.rating)].map((_, idx) => (
+                  <div className="mt-3 flex items-center gap-0.5">
+                    {[...Array(5)].map((_, idx) => (
                       <Star
                         key={idx}
-                        className="h-3.5 w-3.5 fill-[#FBBC05] text-[#FBBC05]"
+                        className={`h-3.5 w-3.5 ${
+                          idx < review.rating
+                            ? "fill-[#FBBC05] text-[#FBBC05]"
+                            : "fill-stone-200 text-stone-200"
+                        }`}
                       />
                     ))}
                   </div>
-                  <span className="text-[11px] text-stone-400">
-                    · {review.timeAgo}
-                  </span>
+
+                  {review.text && (
+                    <p className="mt-3 text-xs leading-relaxed text-stone-700 sm:text-sm line-clamp-5">
+                      &ldquo;{review.text}&rdquo;
+                    </p>
+                  )}
                 </div>
 
-                {/* Review Body */}
-                <p className="mt-3 text-xs leading-relaxed text-stone-700 sm:text-sm">
-                  &ldquo;{review.comment}&rdquo;
-                </p>
-              </div>
-
-              {/* Footer Tag */}
-              <div className="mt-5 flex items-center justify-between border-t border-stone-100 pt-3">
-                <span className="rounded-md bg-[#f6f1e9] px-2.5 py-1 text-[11px] font-semibold text-[#1f5a3d]">
-                  {review.productTag}
-                </span>
-                <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-700">
-                  <CheckCircle2 className="h-3 w-3" />
-                  Google Verified
-                </span>
-              </div>
-            </article>
-          ))}
-        </div>
+                <div className="mt-5 flex items-center justify-between border-t border-stone-100 pt-3">
+                  <span className="text-[11px] font-semibold text-stone-500">
+                    Posted on Google
+                  </span>
+                  <a
+                    href={data.googleMapsUri}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-[11px] font-bold text-[#1f5a3d] hover:underline"
+                  >
+                    <span>Verify on Google</span>
+                    <ExternalLink className="h-3 w-3" />
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+        ) : (
+          /* Clean Prompt Card when Google Places API / Place ID is not yet connected */
+          <div className="rounded-2xl border border-dashed border-stone-300 bg-white p-8 text-center space-y-3">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-stone-50 border border-stone-200">
+              <MapPin className="h-5 w-5 text-[#1f5a3d]" />
+            </div>
+            <h3 className="font-serif text-lg font-bold text-stone-800">
+              Google Business Reviews Ready to Connect
+            </h3>
+            <p className="mx-auto max-w-xl text-xs sm:text-sm text-stone-600">
+              Connect your Google Place ID and API key in environment configuration (
+              <code className="rounded bg-stone-100 px-1.5 py-0.5 text-xs">
+                GOOGLE_PLACE_ID
+              </code>{" "}
+              and{" "}
+              <code className="rounded bg-stone-100 px-1.5 py-0.5 text-xs">
+                GOOGLE_PLACES_API_KEY
+              </code>
+              ) to display live customer reviews posted on your Google Business page.
+            </p>
+            <div className="pt-2">
+              <a
+                href={data.googleMapsUri}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-xl border border-[#1f5a3d] px-5 py-2.5 text-xs font-bold text-[#1f5a3d] hover:bg-[#1f5a3d] hover:text-white transition-colors"
+              >
+                <span>Open Client Google Review Page</span>
+                <ExternalLink className="h-3.5 w-3.5" />
+              </a>
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );

@@ -26,9 +26,9 @@ export function AllProductsClient({ products, categories }: AllProductsClientPro
         // Search filter
         if (searchQuery.trim()) {
           const query = searchQuery.toLowerCase();
-          const matchesName = p.name.toLowerCase().includes(query);
-          const matchesDesc = p.description.toLowerCase().includes(query);
-          const matchesIngredients = p.ingredients.some((ing) => ing.toLowerCase().includes(query));
+          const matchesName = (p.name || "").toLowerCase().includes(query);
+          const matchesDesc = (p.description || "").toLowerCase().includes(query);
+          const matchesIngredients = (p.ingredients || []).some((ing) => ing.toLowerCase().includes(query));
           if (!matchesName && !matchesDesc && !matchesIngredients) return false;
         }
 
@@ -39,7 +39,7 @@ export function AllProductsClient({ products, categories }: AllProductsClientPro
 
         // Dietary Tag filter
         if (selectedDietaryTag !== "all") {
-          if (!p.dietaryTags.some((t) => t.toLowerCase().includes(selectedDietaryTag.toLowerCase()))) {
+          if (!(p.dietaryTags || []).some((t) => t.toLowerCase().includes(selectedDietaryTag.toLowerCase()))) {
             return false;
           }
         }
