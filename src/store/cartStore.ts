@@ -36,8 +36,21 @@ export const useCartStore = create<CartState>()(
       toastMessage: null,
 
       addItem: (product: Product, packOption: PackOption, quantity = 1) => {
-        const itemId = `${product.id}-${packOption.size}`;
-        const primaryImage = product.images.find((img) => img.isPrimary) || product.images[0];
+        const safeProductId = product.id || product.slug;
+        const safePack: PackOption = packOption ||
+          product.packOptions?.[0] || {
+            size: "Standard Pack",
+            weightGrams: 250,
+            price: product.price || 150,
+            sku: product.sku || safeProductId,
+            inStock: product.inStock !== false,
+          };
+        const itemId = `${safeProductId}-${safePack.size}`;
+        const primaryImage =
+          product.images?.find((img) => img.isPrimary) ||
+          product.images?.[0] || {
+            url: "https://upload.wikimedia.org/wikipedia/commons/b/bc/Thepla_2.jpg",
+          };
 
         set((state) => {
           const existingIndex = state.items.findIndex((item) => item.id === itemId);
@@ -51,25 +64,25 @@ export const useCartStore = create<CartState>()(
             return {
               items: updatedItems,
               isDrawerOpen: true,
-              toastMessage: `Updated quantity for ${product.name} (${packOption.size})`,
+              toastMessage: `Updated quantity for ${product.name} (${safePack.size})`,
             };
           }
 
           const newItem: CartItem = {
             id: itemId,
-            productId: product.id,
+            productId: safeProductId,
             productSlug: product.slug,
             categorySlug: product.categorySlug,
             name: product.name,
             image: primaryImage.url,
-            packOption,
+            packOption: safePack,
             quantity,
           };
 
           return {
             items: [...state.items, newItem],
             isDrawerOpen: true,
-            toastMessage: `Added ${product.name} (${packOption.size}) to cart!`,
+            toastMessage: `Added ${product.name} (${safePack.size}) to cart!`,
           };
         });
       },

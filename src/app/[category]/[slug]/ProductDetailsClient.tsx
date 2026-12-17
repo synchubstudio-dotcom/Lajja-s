@@ -29,27 +29,26 @@ export function ProductDetailsClient({ product }: ProductDetailsClientProps) {
   const [quantity, setQuantity] = useState(1);
 
   const addItem = useCartStore((state) => state.addItem);
-  const selectedPack = product.packOptions[selectedPackIndex] || product.packOptions[0];
+  const setDrawerOpen = useCartStore((state) => state.setDrawerOpen);
+  const selectedPack =
+    product.packOptions?.[selectedPackIndex] ||
+    product.packOptions?.[0] || {
+      size: "Standard Pack",
+      weightGrams: 250,
+      price: product.price || 150,
+      compareAtPrice: product.compareAtPrice,
+      sku: product.sku || product.slug,
+      inStock: product.inStock !== false,
+    };
   const discountPercent = calculateDiscount(selectedPack.price, selectedPack.compareAtPrice);
 
-  const requireLogin = async () => {
-    const response = await fetch("/api/auth/session");
-    const session = await response.json();
-    if (!session.user) {
-      router.push(`/login/?returnTo=${encodeURIComponent(window.location.pathname)}`);
-      return false;
-    }
-    return true;
-  };
-
-  const handleAddToCart = async () => {
-    if (!(await requireLogin())) return;
+  const handleAddToCart = () => {
     addItem(product, selectedPack, quantity);
   };
 
-  const handleBuyNow = async () => {
-    if (!(await requireLogin())) return;
+  const handleBuyNow = () => {
     addItem(product, selectedPack, quantity);
+    setDrawerOpen(false);
     router.push("/checkout/");
   };
 

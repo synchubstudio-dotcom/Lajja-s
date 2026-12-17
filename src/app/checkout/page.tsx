@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import { 
@@ -22,7 +21,6 @@ import { Order } from "@/types/order";
 import { SITE_CONFIG } from "@/lib/constants";
 
 export default function CheckoutPage() {
-  const router = useRouter();
   const { items, clearCart, coupon, getTotals } = useCartStore();
   const totals = getTotals();
 
@@ -35,7 +33,7 @@ export default function CheckoutPage() {
     landmark: "",
     city: "Vadodara",
     state: "Gujarat",
-    pincode: "390020",
+    pincode: "390011",
   });
 
   const [paymentMethod, setPaymentMethod] = useState<"cod" | "upi" | "card">("upi");
@@ -45,11 +43,20 @@ export default function CheckoutPage() {
 
   useEffect(() => {
     fetch("/api/auth/session")
-      .then((response) => response.json())
+      .then((response) => (response.ok ? response.json() : null))
       .then((session) => {
-        if (!session.user) router.replace(`/login/?returnTo=${encodeURIComponent("/checkout/")}`);
+        if (session?.user) {
+          setFormData((prev) => ({
+            ...prev,
+            fullName: prev.fullName || session.user.name || "",
+            email: prev.email || session.user.email || "",
+          }));
+        }
+      })
+      .catch(() => {
+        // Guest checkout remains available even if session endpoint is unavailable
       });
-  }, [router]);
+  }, []);
 
   if (items.length === 0 && !completedOrder) {
     return (
@@ -69,39 +76,64 @@ export default function CheckoutPage() {
     );
   }
 
-  const handlePlaceOrder = (e: React.FormEvent) => {
+  const handlePlaceOrder = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsProcessing(true);
 
-    setTimeout(() => {
-      const orderNum = `LJ-${Math.floor(100000 + Math.random() * 900000)}`;
-      const newOrder: Order = {
-        id: `ord-${Date.now()}`,
-        orderNumber: orderNum,
-        items: [...items],
-        shippingAddress: { ...formData },
-        paymentMethod,
-        paymentStatus: "pending",
-        subtotal: totals.subtotal,
-        discount: totals.discount,
-        shippingFee: totals.shipping,
-        total: totals.total,
-        couponCode: coupon?.code,
-        status: "confirmed",
-        trackingNumber: `TRK-GUJ-${Math.floor(10000 + Math.random() * 90000)}`,
-        carrier: "Gujarat Express Logistics",
-        estimatedDelivery: "Within 24 to 48 Hours",
-        createdAt: new Date().toISOString(),
-      };
+    let createdOrder: Order | null = null;
+    try {
+      const res = await fetch("/api/orders", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          items,
+          shippingAddress: formData,
+          paymentMethod,
+          subtotal: totals.subtotal,
+          discount: totals.discount,
+          shippingFee: totals.shipping,
+          total: totals.total,
+          couponCode: coupon?.code,
+        }),
+      });
+      if (res.ok) {
+        const json = await res.json();
+        if (json?.data) createdOrder = json.data as Order;
+      }
+    } catch {
+      // Fall back to local order creation
+    }
 
-      // Save order in localStorage for My Account lookup
+    const orderNum = `LJ-${Math.floor(100000 + Math.random() * 900000)}`;
+    const newOrder: Order = createdOrder || {
+      id: `ord-${Date.now()}`,
+      orderNumber: orderNum,
+      items: [...items],
+      shippingAddress: { ...formData },
+      paymentMethod,
+      paymentStatus: "pending",
+      subtotal: totals.subtotal,
+      discount: totals.discount,
+      shippingFee: totals.shipping,
+      total: totals.total,
+      couponCode: coupon?.code,
+      status: "confirmed",
+      trackingNumber: `TRK-GUJ-${Math.floor(10000 + Math.random() * 90000)}`,
+      carrier: "Gujarat Express Logistics",
+      estimatedDelivery: "Within 24 to 48 Hours",
+      createdAt: new Date().toISOString(),
+    };
+
+    try {
       const existingOrders = JSON.parse(localStorage.getItem("lajjas_foods_orders") || "[]");
       localStorage.setItem("lajjas_foods_orders", JSON.stringify([newOrder, ...existingOrders]));
+    } catch {
+      // Ignore storage quota errors
+    }
 
-      clearCart();
-      setCompletedOrder(newOrder);
-      setIsProcessing(false);
-    }, 1200);
+    clearCart();
+    setCompletedOrder(newOrder);
+    setIsProcessing(false);
   };
 
   const handleWhatsAppOrder = () => {
