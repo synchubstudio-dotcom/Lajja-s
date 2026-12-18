@@ -16,13 +16,11 @@ export const SITE_CONFIG = {
       pincode: "390011",
     },
     openingHours: "Open 24 Hours",
-    googleMapsUrl:
-      "https://maps.google.com/?q=C-5/75,+GIDC+Colony,+Meera+Nagar,+Manjalpur,+Vadodara,+Gujarat+390011",
+    googleMapsUrl: "https://maps.app.goo.gl/znjki7FHVTQ6mLrA9",
     googleMapsEmbedUrl:
       "https://maps.google.com/maps?q=C-5%2F75%2C%20GIDC%20Colony%2C%20Meera%20Nagar%2C%20Manjalpur%2C%20Vadodara%2C%20Gujarat%20390011&t=&z=15&ie=UTF8&iwloc=&output=embed",
   },
   social: {
-    website: "https://lajja-s.vercel.app/",
     instagram: "https://www.instagram.com/lajjasfoods/",
     facebook: "https://www.facebook.com/profile.php?id=61592001431408",
     email: "mailto:kuldeeppadariya123@gmail.com",

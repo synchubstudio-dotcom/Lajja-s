@@ -62,7 +62,7 @@ export const LOCATIONS: LocationData[] = [
       city: "Vadodara",
       pincode: "390011",
       landmark: "GIDC Colony, Meera Nagar",
-      googleMapsLink: "https://maps.google.com/?q=C-5/75,+GIDC+Colony,+Meera+Nagar,+Manjalpur,+Vadodara,+Gujarat+390011",
+      googleMapsLink: "https://maps.app.goo.gl/znjki7FHVTQ6mLrA9",
       operatingHours: "Open 24 Hours"
     },
     contactPhone: "+91 9023863715",

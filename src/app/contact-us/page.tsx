@@ -69,11 +69,15 @@ export default function ContactUsPage() {
                     <MapPin className="w-4 h-4" />
                   </div>
                   <div>
-                    <span className="block font-bold text-stone-800">Kitchen Address:</span>
-                    <p className="text-stone-600 mt-0.5">
-                      {SITE_CONFIG.contact.address.street}, {SITE_CONFIG.contact.address.city},{" "}
-                      {SITE_CONFIG.contact.address.state} – {SITE_CONFIG.contact.address.pincode}.
-                    </p>
+                    <span className="block font-bold text-stone-800">Google Address Link:</span>
+                    <a
+                      href={SITE_CONFIG.contact.googleMapsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-terracotta-700 font-semibold hover:underline block mt-0.5 break-all"
+                    >
+                      {SITE_CONFIG.contact.googleMapsUrl}
+                    </a>
                   </div>
                 </div>
 
