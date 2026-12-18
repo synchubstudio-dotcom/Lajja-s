@@ -70,10 +70,17 @@ export function CityDeliveryInfo({ location }: CityDeliveryInfoProps) {
                 Direct Kitchen Pickup Hub
               </h5>
               <p className="text-stone-700">
-                {location.localPickupAddress.street}, {location.localPickupAddress.neighborhood}, {location.localPickupAddress.city} - {location.localPickupAddress.pincode}
+                <a
+                  href={location.localPickupAddress.googleMapsLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-[#1f5a3d] hover:underline break-all"
+                >
+                  {location.localPickupAddress.googleMapsLink}
+                </a>
               </p>
               <p className="text-stone-500 text-[11px]">
-                Landmark: {location.localPickupAddress.landmark} | Hours: {location.localPickupAddress.operatingHours}
+                Hours: {location.localPickupAddress.operatingHours}
               </p>
             </div>
           </div>

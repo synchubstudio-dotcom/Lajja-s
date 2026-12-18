@@ -80,10 +80,14 @@ export function Footer() {
             <div className="space-y-2.5 pt-2 text-xs text-green-800">
               <div className="flex items-start gap-2">
                 <MapPin className="w-4 h-4 text-kesari-600 shrink-0 mt-0.5" />
-                <span>
-                  {SITE_CONFIG.contact.address.street}, {SITE_CONFIG.contact.address.city},{" "}
-                  {SITE_CONFIG.contact.address.state} – {SITE_CONFIG.contact.address.pincode}
-                </span>
+                <a
+                  href={SITE_CONFIG.contact.googleMapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-kesari-600 transition-colors underline break-all"
+                >
+                  {SITE_CONFIG.contact.googleMapsUrl}
+                </a>
               </div>
               <div className="flex items-center gap-2">
                 <Phone className="w-4 h-4 text-kesari-600 shrink-0" />
@@ -193,9 +197,15 @@ export function Footer() {
                 Give Us a Visit!
               </h3>
               <p className="text-xs sm:text-sm text-green-800/80 mt-0.5">
-                {SITE_CONFIG.contact.address.street}, {SITE_CONFIG.contact.address.city},{" "}
-                {SITE_CONFIG.contact.address.state} – {SITE_CONFIG.contact.address.pincode} ·{" "}
-                <span className="font-semibold">{SITE_CONFIG.contact.openingHours}</span>
+                <a
+                  href={SITE_CONFIG.contact.googleMapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-kesari-600 underline break-all"
+                >
+                  {SITE_CONFIG.contact.googleMapsUrl}
+                </a>{" "}
+                · <span className="font-semibold">{SITE_CONFIG.contact.openingHours}</span>
               </p>
             </div>
             <a

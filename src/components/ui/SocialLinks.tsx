@@ -1,5 +1,5 @@
 import React from "react";
-import { Globe, Mail } from "lucide-react";
+import { Mail } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/constants";
 
 interface SocialLinksProps {
@@ -17,18 +17,6 @@ export function SocialLinks({ variant = "footer", className = "" }: SocialLinksP
 
   return (
     <div className={`flex items-center gap-2 ${className}`}>
-      {/* Website */}
-      <a
-        href={SITE_CONFIG.social.website}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Visit Lajja's Foods Website"
-        title="Website"
-        className={itemClasses}
-      >
-        <Globe className={iconSize} />
-      </a>
-
       {/* Instagram */}
       <a
         href={SITE_CONFIG.social.instagram}
