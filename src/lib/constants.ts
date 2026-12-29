@@ -14,6 +14,7 @@ export const SITE_CONFIG = {
       state: "Gujarat",
       country: "India",
       pincode: "390011",
+      full: "C-5/75, GIDC Colony, Meera Nagar, Manjalpur, Vadodara, Gujarat – 390011",
     },
     openingHours: "Open 24 Hours",
     googleMapsUrl: "https://maps.app.goo.gl/znjki7FHVTQ6mLrA9",

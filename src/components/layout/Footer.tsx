@@ -86,9 +86,9 @@ export function Footer() {
                   href={SITE_CONFIG.contact.googleMapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-kesari-600 transition-colors underline break-all"
+                  className="hover:text-kesari-600 transition-colors underline"
                 >
-                  {SITE_CONFIG.contact.googleMapsUrl}
+                  {SITE_CONFIG.contact.address.full}
                 </a>
               </div>
               <div className="flex items-center gap-2">
@@ -203,9 +203,9 @@ export function Footer() {
                   href={SITE_CONFIG.contact.googleMapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-kesari-600 underline break-all"
+                  className="hover:text-kesari-600 underline"
                 >
-                  {SITE_CONFIG.contact.googleMapsUrl}
+                  {SITE_CONFIG.contact.address.full}
                 </a>{" "}
                 · <span className="font-semibold">{SITE_CONFIG.contact.openingHours}</span>
               </p>

@@ -74,9 +74,9 @@ export function CityDeliveryInfo({ location }: CityDeliveryInfoProps) {
                   href={location.localPickupAddress.googleMapsLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-semibold text-[#1f5a3d] hover:underline break-all"
+                  className="font-semibold text-[#1f5a3d] hover:underline"
                 >
-                  {location.localPickupAddress.googleMapsLink}
+                  {`${location.localPickupAddress.street}, ${location.localPickupAddress.city}, Gujarat – ${location.localPickupAddress.pincode}`}
                 </a>
               </p>
               <p className="text-stone-500 text-[11px]">
