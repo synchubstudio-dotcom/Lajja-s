@@ -10,7 +10,7 @@ export function generateOrganizationSchema() {
     "@type": "Organization",
     name: SITE_CONFIG.name,
     url: SITE_CONFIG.url,
-    logo: `${SITE_CONFIG.url}/logo.png`,
+    logo: `${SITE_CONFIG.url}/images/lajjas-logo.png`,
     description: SITE_CONFIG.description,
     telephone: SITE_CONFIG.contact.phone,
     email: SITE_CONFIG.contact.email,

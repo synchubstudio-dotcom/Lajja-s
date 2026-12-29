@@ -2,6 +2,7 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Show, UserButton } from "@clerk/nextjs";
 import { 
@@ -112,15 +113,21 @@ export function Header() {
               </button>
             </div>
 
-            {/* Brand Logo & Tagline */}
-            <div className="flex items-center gap-4">
-              <Link href="/" className="group flex flex-col">
-                <span className="text-2xl sm:text-3xl font-extrabold font-serif tracking-tight text-[#1f5a3d] group-hover:text-[#163f2f] transition-colors">
-                  {SITE_CONFIG.name}
-                </span>
-                <span className="text-[10px] tracking-widest uppercase font-semibold text-[#d7b16b] -mt-1 font-sans">
-                  Authentic Gujarati Delicacies
-                </span>
+            {/* Brand Logo */}
+            <div className="flex items-center shrink-0">
+              <Link
+                href="/"
+                aria-label={`${SITE_CONFIG.name} - Home`}
+                className="group flex items-center py-1"
+              >
+                <Image
+                  src="/images/lajjas-logo.png"
+                  alt="Lajja's — Ghar Se Bana, Dil Tak Pahuche"
+                  width={408}
+                  height={320}
+                  priority
+                  className="h-14 sm:h-16 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.03]"
+                />
               </Link>
             </div>
 

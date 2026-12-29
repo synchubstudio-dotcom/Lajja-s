@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Sparkles } from "lucide-react";
+import Image from "next/image";
 
 export interface LajjasLoaderProps {
   /** Size variant of the central emblem */
@@ -26,26 +26,20 @@ export function LajjasLoader({
   // Dimensions based on size
   const sizeMap = {
     sm: {
-      outer: "w-16 h-16",
-      inner: "w-12 h-12",
-      letter: "text-xl",
-      gujarati: "text-[8px]",
+      outer: "w-[72px] h-[72px]",
+      inner: "w-14 h-14",
       title: "text-lg",
       subtitle: "text-[10px]",
     },
     md: {
-      outer: "w-24 h-24",
-      inner: "w-18 h-18",
-      letter: "text-3xl",
-      gujarati: "text-[10px]",
+      outer: "w-28 h-28",
+      inner: "w-20 h-20",
       title: "text-2xl",
       subtitle: "text-xs",
     },
     lg: {
-      outer: "w-32 h-32",
-      inner: "w-24 h-24",
-      letter: "text-4xl",
-      gujarati: "text-xs",
+      outer: "w-36 h-36",
+      inner: "w-28 h-28",
       title: "text-3xl",
       subtitle: "text-sm",
     },
@@ -72,20 +66,16 @@ export function LajjasLoader({
 
         {/* Inner Heritage Medallion */}
         <div
-          className={`absolute ${sizeMap.inner} rounded-full bg-gradient-to-br from-[#fffefc] to-[#f4ece0] border-2 border-[#d7b16b]/50 shadow-md flex flex-col items-center justify-center animate-lajjas-pulse`}
+          className={`absolute ${sizeMap.inner} rounded-full bg-white/95 border-2 border-[#d7b16b]/60 shadow-md flex items-center justify-center p-2 animate-lajjas-pulse`}
         >
-          {/* Decorative Sparkle */}
-          <Sparkles className="w-2.5 h-2.5 text-[#d7b16b] -mb-1 animate-pulse" />
-
-          {/* Signature 'L' Monogram */}
-          <span className={`font-serif font-black ${sizeMap.letter} leading-none text-[#1f5a3d] tracking-tighter drop-shadow-xs`}>
-            L
-          </span>
-
-          {/* Gujarati Script Accent */}
-          <span className={`font-serif font-bold ${sizeMap.gujarati} text-[#b45309] -mt-0.5 tracking-wider uppercase`}>
-            લાજ્જા
-          </span>
+          <Image
+            src="/images/lajjas-logo.png"
+            alt="Lajja's — Ghar Se Bana, Dil Tak Pahuche"
+            width={408}
+            height={320}
+            priority
+            className="w-full h-full object-contain"
+          />
         </div>
       </div>
 

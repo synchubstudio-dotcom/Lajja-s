@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { X, ChevronDown, Phone, ShoppingBag, MapPin, Sparkles } from "lucide-react";
 import { NAV_LINKS, SITE_CONFIG } from "@/lib/constants";
 import { SocialLinks } from "@/components/ui/SocialLinks";
@@ -38,15 +39,21 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
       {/* Slide-out Drawer */}
       <div className="fixed inset-y-0 left-0 max-w-xs w-full bg-white shadow-2xl z-50 flex flex-col overflow-y-auto">
         {/* Drawer Header */}
-        <div className="p-4 border-b border-stone-200 flex items-center justify-between bg-warm-50">
-          <div>
-            <span className="text-lg font-bold font-serif text-terracotta-800 tracking-tight">
-              {SITE_CONFIG.name}
-            </span>
-            <p className="text-[10px] text-stone-500 uppercase tracking-wider">
-              Authentic Gujarati Delicacies
-            </p>
-          </div>
+        <div className="px-4 py-3 border-b border-stone-200 flex items-center justify-between bg-warm-50">
+          <Link
+            href="/"
+            onClick={onClose}
+            aria-label={`${SITE_CONFIG.name} - Home`}
+            className="flex items-center"
+          >
+            <Image
+              src="/images/lajjas-logo.png"
+              alt="Lajja's — Ghar Se Bana, Dil Tak Pahuche"
+              width={408}
+              height={320}
+              className="h-12 w-auto object-contain"
+            />
+          </Link>
           <button
             onClick={onClose}
             className="p-2 text-stone-600 hover:text-stone-900 rounded-lg hover:bg-stone-200/50"

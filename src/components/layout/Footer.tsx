@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { 
   Phone, 
   Mail, 
@@ -65,13 +66,14 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 py-12">
           {/* Brand Info & Story */}
           <div className="lg:col-span-2 space-y-4">
-            <Link href="/" className="inline-block">
-              <span className="text-2xl font-extrabold font-serif text-green-800 hover:text-kesari-600 tracking-tight">
-                {SITE_CONFIG.name}
-              </span>
-              <span className="block text-xs uppercase tracking-widest text-green-800 font-semibold font-sans  hover:text-kesari-600 ">
-                Authentic Gujarati Delicacies
-              </span>
+            <Link href="/" aria-label={`${SITE_CONFIG.name} - Home`} className="inline-block">
+              <Image
+                src="/images/lajjas-logo.png"
+                alt="Lajja's — Ghar Se Bana, Dil Tak Pahuche"
+                width={408}
+                height={320}
+                className="h-20 sm:h-24 w-auto object-contain transition-transform duration-200 hover:scale-[1.02]"
+              />
             </Link>
             <p className="text-sm text-green-800 leading-relaxed pr-6  hover:text-kesari-600 ">
               Handcrafted Gujarati foods prepared with ancestral reverence in Vadodara. Our Thepla, Khakhra, and Bharuchi roasted snacks bring the heartwarming taste of home to breakfast tables and travelers across the world.
