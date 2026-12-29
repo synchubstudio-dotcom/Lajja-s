@@ -16,7 +16,7 @@ import { SocialLinks } from "@/components/ui/SocialLinks";
 
 export function Footer() {
   return (
-    <footer className="bg-white-950 text-stone-300 pt-16 pb-12 border-t border-stone-800">
+    <footer className="bg-white-950 text-stone-300 pt-16 pb-12 border-t border-stone-800 w-full overflow-x-clip">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Value Proposition Badges */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6 pb-12  text-green-800">

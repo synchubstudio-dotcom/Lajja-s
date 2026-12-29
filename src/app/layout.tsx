@@ -31,11 +31,11 @@ export default function RootLayout({
         <JsonLd data={generateOrganizationSchema()} />
         <JsonLd data={generateWebSiteSchema()} />
       </head>
-      <body className="min-h-screen flex flex-col bg-[#FDFBF7] text-stone-900 selection:bg-kesari-200 selection:text-terracotta-900">
+      <body className="min-h-screen w-full max-w-full overflow-x-clip flex flex-col bg-[#FDFBF7] text-stone-900 selection:bg-kesari-200 selection:text-terracotta-900">
         <ClerkProvider>
           <CartAuthSync />
           <Header />
-          <main className="flex-1">
+          <main className="flex-1 w-full overflow-x-clip">
             {children}
           </main>
           <Footer />

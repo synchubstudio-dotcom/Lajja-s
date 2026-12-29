@@ -60,28 +60,28 @@ export function Header() {
   return (
     <>
       {/* Top Notification Announcement Bar */}
-      <div className="bg-[#1f5a3d] text-[#ecf7ef] text-[11px] sm:text-xs py-1.5 px-4 font-medium">
-        <div className="max-w-7xl mx-auto flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <span className="bg-[#d7b16b] text-[#1a2a1d] font-bold px-1.5 py-0.2 rounded text-[10px] uppercase">
+      <div className="bg-[#1f5a3d] text-[#ecf7ef] text-[11px] sm:text-xs py-1.5 px-3 sm:px-4 font-medium w-full overflow-x-clip">
+        <div className="max-w-7xl mx-auto flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="bg-[#d7b16b] text-[#1a2a1d] font-bold px-1.5 py-0.2 rounded text-[10px] uppercase shrink-0">
               Fresh Daily
             </span>
-            <span className="hidden sm:inline">
+            <span className="hidden sm:inline truncate">
               Handcrafted in Vadodara with 100% Whole Wheat & Cold-Pressed Spices
             </span>
-            <span className="sm:hidden">
-              Vacuum-Sealed Gujarati Snacks Delivered Fresh
+            <span className="sm:hidden truncate">
+              Fresh Gujarati Snacks
             </span>
           </div>
 
-          <div className="flex items-center gap-3 sm:gap-4">
+          <div className="flex items-center gap-2 sm:gap-4 shrink-0">
             <Link
               href="/combo-packs/travel-combo/"
               className="text-[#f2d69d] hover:text-white flex items-center gap-1 transition-colors"
             >
-              <Sparkles className="w-3 h-3 text-[#f7d68d]" />
-              <span className="hidden xs:inline">International Travel Packs</span>
-              <span className="xs:hidden">Travel Packs</span>
+              <Sparkles className="w-3 h-3 text-[#f7d68d] shrink-0" />
+              <span className="hidden sm:inline">International Travel Packs</span>
+              <span className="sm:hidden">Travel Packs</span>
             </Link>
             <a
               href={`tel:${SITE_CONFIG.contact.phone}`}
@@ -90,7 +90,7 @@ export function Header() {
               <Phone className="w-3 h-3" />
               <span>{SITE_CONFIG.contact.phone}</span>
             </a>
-            <div className="border-l border-white/20 pl-3">
+            <div className="border-l border-white/20 pl-2 sm:pl-3">
               <SocialLinks variant="header" />
             </div>
           </div>
@@ -98,7 +98,7 @@ export function Header() {
       </div>
 
       {/* Main Semantic Navigation Bar */}
-      <header className="sticky top-0 z-50 bg-white border-b border-stone-200 shadow-xs">
+      <header className="sticky top-0 z-50 w-full bg-white border-b border-stone-200 shadow-xs overflow-x-clip">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-20">
             {/* Mobile Menu Button */}
